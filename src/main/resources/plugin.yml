@@ -1,0 +1,20 @@
+name: IncomingNotifications
+version: ${project.version}
+main: fr.interactivegames.incomingnotifications.IncomingNotifications
+api-version: '1.20'
+author: Interactive Games
+description: Configurable ActionBar notifications for incoming and outgoing economy transactions.
+depend: [Vault]
+softdepend: [Essentials, PlaceholderAPI]
+commands:
+  incomingnotifications:
+    description: Manage IncomingNotifications.
+    usage: /<command> <reload|info>
+    aliases: [inotifications]
+permissions:
+  incomingnotifications.admin:
+    description: Access to the administrative commands of IncomingNotifications.
+    default: op
+  incomingnotifications.reload:
+    description: Reload the IncomingNotifications configuration.
+    default: op

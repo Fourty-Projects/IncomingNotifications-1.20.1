@@ -1,0 +1,93 @@
+# IncomingNotifications
+# Economy transaction notifications (ActionBar or chat).
+#
+# Colors use the & symbol: &a green, &c red, &e yellow, &7 gray, &f white,
+# &l bold, &r reset.
+#
+# Variables usable in notification messages:
+#   {amount}    Absolute amount of the transaction, formatted with settings.number-format
+#   {balance}   Balance of the notified player after the transaction
+#   {player}    Name of the other party (sender or receiver), or settings.unknown-player-name
+#   {currency}  Currency symbol (settings.currency-symbol)
+#   PlaceholderAPI placeholders (e.g. %vault_eco_balance%) work when PlaceholderAPI is installed.
+
+settings:
+  # Print detailed detection logs in the console.
+  debug: false
+  # Value of {currency}. Its position is decided by your message.
+  currency-symbol: "$"
+  # Value of {player} when the other party cannot be identified.
+  unknown-player-name: "Server"
+  # Locale used for number formatting (decimal and grouping separators).
+  locale: "en_US"
+  # Java DecimalFormat pattern. "#,##0.##" gives 1,250.5 or 250. "#,##0.00" gives 250.00.
+  number-format: "#,##0.##"
+
+notifications:
+  # Transactions whose absolute amount is below this value are ignored.
+  minimum-amount: 0.0
+
+  incoming:
+    enabled: true
+    # ACTIONBAR (recommended) or CHAT.
+    type: ACTIONBAR
+    # Display duration in ticks (20 ticks = 1 second). Ignored for CHAT.
+    duration: 60
+    message: "&a+{amount} {currency} &7Vous avez reçu de l'argent !"
+
+  outgoing:
+    # Disabled by default: outgoing transactions can be frequent (purchases, shops, /pay).
+    enabled: false
+    type: ACTIONBAR
+    duration: 60
+    message: "&c-{amount} {currency} &7Vous avez envoyé de l'argent !"
+
+  received-from-player:
+    # Replaces "incoming" when the sender is known (/pay). Requires a sender, so it never applies to /eco.
+    enabled: true
+    type: ACTIONBAR
+    duration: 60
+    message: "&a+{amount} {currency} &7Reçu de &f{player}"
+
+  # Sources that can produce a notification.
+  sources:
+    # /eco give, /eco take, /eco set and /eco reset (EssentialsX uses the same cause for all of them).
+    eco-command: true
+    # /pay (EssentialsX).
+    pay: true
+    # /sell (EssentialsX).
+    sell: true
+    # Vault calls and plugins using the EssentialsX economy API (Jobs, quests, votes, shops...).
+    api: true
+    # Other balance changes EssentialsX reports without a known cause.
+    other: true
+
+display:
+  # QUEUE: notifications are shown one after another, so none is lost (up to max-queue-size).
+  # REPLACE: each new notification immediately replaces the current one.
+  stacking-mode: QUEUE
+  # Maximum number of waiting notifications in QUEUE mode. The oldest waiting one is dropped first.
+  max-queue-size: 5
+  # In QUEUE mode, time (in ticks) a notification stays on screen while others are waiting.
+  queue-display-ticks: 40
+
+detection:
+  # Balance polling is used only when EssentialsX is not the Vault economy provider.
+  # It is less precise than the EssentialsX events: no sender name, several operations can be
+  # merged into one change, and any balance change from any cause is reported.
+  fallback-polling: true
+  # Polling interval in ticks (40 ticks = 2 seconds).
+  poll-interval-ticks: 40
+
+messages:
+  prefix: "&8[&6IncomingNotifications&8] &r"
+  usage: "{prefix}&7Usage: &f/incomingnotifications <reload|info>"
+  reloaded: "{prefix}&aConfiguration reloaded."
+  no-permission: "{prefix}&cYou do not have permission to do that."
+  info-title: "{prefix}&6Plugin information"
+  info-version: "&7Version: &f{version}"
+  info-provider: "&7Economy provider: &f{provider}"
+  info-detection: "&7Detection mode: &f{mode}"
+  info-placeholderapi: "&7PlaceholderAPI: &f{status}"
+  placeholderapi-enabled: "&aenabled"
+  placeholderapi-disabled: "&7not installed"
