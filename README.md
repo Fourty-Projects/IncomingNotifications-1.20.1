@@ -31,11 +31,11 @@ It is a complementary plugin. It observes transactions and sends notifications. 
 
 ## Screenshots
 
-![Incoming ActionBar notification](docs/images/actionbar-incoming.png)
+![Incoming ActionBar notification](https://raw.githubusercontent.com/Fourty-Projects/IncomingNotifications-1.20.1/main/docs/images/actionbar-incoming.png)
 
-![Incoming notification from a player (/pay)](docs/images/actionbar-pay.png)
+![Incoming notification from a player (/pay)](https://raw.githubusercontent.com/Fourty-Projects/IncomingNotifications-1.20.1/main/docs/images/actionbar-pay.png)
 
-![Outgoing ActionBar notification](docs/images/actionbar-outgoing.png)
+![Outgoing ActionBar notification](https://raw.githubusercontent.com/Fourty-Projects/IncomingNotifications-1.20.1/main/docs/images/actionbar-outgoing.png)
 
 <!-- TODO: add docs/images/config.png (screenshot of config.yml, notifications section). -->
 
