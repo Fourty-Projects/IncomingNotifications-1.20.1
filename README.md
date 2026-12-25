@@ -31,10 +31,14 @@ It is a complementary plugin. It observes transactions and sends notifications. 
 
 ## Screenshots
 
-<!-- Add screenshots here when available. -->
-- `docs/images/actionbar-incoming.png`: incoming ActionBar notification
-- `docs/images/actionbar-pay.png`: `/pay` notification with the sender's name
-- `docs/images/config.png`: configuration file
+![Incoming ActionBar notification](docs/images/actionbar-incoming.png)
+
+![Incoming notification from a player (/pay)](docs/images/actionbar-pay.png)
+
+![Outgoing ActionBar notification](docs/images/actionbar-outgoing.png)
+
+<!-- TODO: add docs/images/config.png (screenshot of config.yml, notifications section). -->
+
 
 ---
 
