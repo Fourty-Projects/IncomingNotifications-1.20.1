@@ -57,9 +57,9 @@ The plugin only uses the Spigot API, so it should run on Paper. Paper-only APIs 
 
 | Plugin | Required | Purpose |
 | --- | --- | --- |
-| [Vault](https://www.spigotmc.org/resources/vault.34315/) | **Yes** | Economy interface and balance reading |
-| An economy provider (for example [EssentialsX](https://essentialsx.net/) 2.20.1) | **Yes** | Stores balances. Without a provider, the plugin disables itself |
-| [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) | No | Placeholders in messages |
+| [Vault](https://www.spigotmc.org/resources/vault.34315/) ([VaultUnlocked on Modrinth](https://modrinth.com/plugin/vaultunlocked), untested) | **Yes** | Economy interface and balance reading |
+| An economy provider (for example [EssentialsX](https://modrinth.com/plugin/essentialsx) 2.20.1) | **Yes** | Stores balances. Without a provider, the plugin disables itself |
+| [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi) | No | Placeholders in messages |
 
 Without EssentialsX as the provider, detection uses balance polling. See [How detection works](#how-detection-works).
 
